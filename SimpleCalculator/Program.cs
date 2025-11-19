@@ -16,22 +16,22 @@ namespace SimpleCalculator
 
 		public double Multiply(double num1, double num2) => Math.Round(num1 * num2, 2);
 
-		public int Divide(int num1, int num2)
+		public string Divide(int num1, int num2)
 		{
 			if (num2 == 0)
 			{
-				throw new DivideByZeroException();
+				return "Error. Cannot divide by zero!";
 			}
-			return num1 / num2;
+			return (num1 / num2).ToString();
 		}
 
-		public double Divide(double num1, double num2)
+		public string Divide(double num1, double num2)
 		{
 			if (num2 == 0)
 			{
-				throw new DivideByZeroException();
+				return "Error. Cannot divide by zero!";
 			}
-			return Math.Round(num1 / num2, 2);
+			return Math.Round(num1 / num2, 2).ToString();
 		}
 	}
 
