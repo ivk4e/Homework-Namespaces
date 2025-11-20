@@ -2,21 +2,21 @@
 
 namespace SimpleCalculator
 {
-	internal class Calculator
+	internal static class Calculator
 	{
-		public int Addition(int num1, int num2) => num1 + num2;
+		public static int Addition(int num1, int num2) => num1 + num2;
 
-		public double Addition(double num1, double num2) => Math.Round(num1 + num2, 2);
+		public static double Addition(double num1, double num2) => Math.Round(num1 + num2, 2);
 
-		public int Subtract(int num1, int num2) => num1 - num2;
+		public static int Subtract(int num1, int num2) => num1 - num2;
 
-		public double Subtract(double num1, double num2) => Math.Round(num1 - num2, 2);
+		public static double Subtract(double num1, double num2) => Math.Round(num1 - num2, 2);
 
-		public int Multiply(int num1, int num2) => num1 * num2;
+		public static int Multiply(int num1, int num2) => num1 * num2;
 
-		public double Multiply(double num1, double num2) => Math.Round(num1 * num2, 2);
+		public static double Multiply(double num1, double num2) => Math.Round(num1 * num2, 2);
 
-		public string Divide(double num1, double num2)
+		public static string Divide(double num1, double num2)
 		{
 			if (num2 == 0)
 			{
@@ -35,7 +35,12 @@ namespace SimpleCalculator
 			Console.WriteLine("Enter second number:");
 			string num2Input = Console.ReadLine();
 
-			while (string.IsNullOrWhiteSpace(num1Input) || string.IsNullOrWhiteSpace(num2Input))
+			int num1, num2;
+
+			while (string.IsNullOrWhiteSpace(num1Input)
+				|| string.IsNullOrWhiteSpace(num2Input)
+				|| !int.TryParse(num1Input, out num1)
+				|| !int.TryParse(num2Input, out num2))
 			{
 				Console.WriteLine("You must enter numbers!");
 
@@ -61,35 +66,23 @@ namespace SimpleCalculator
 				isDouble = true;
 			}
 
-			Calculator calculator = new Calculator();
-
 			if (isDouble)
 			{
-				if (!double.TryParse(num1Input, out double num1) || !double.TryParse(num2Input, out double num2))
-				{
-					Console.WriteLine("Some of the numbers are invalid!");
-					return;
-				}
 				switch (operatorInput)
 				{
-					case '+': Console.WriteLine(calculator.Addition(num1, num2)); break;
-					case '-': Console.WriteLine(calculator.Subtract(num1, num2)); break;
-					case '*': Console.WriteLine(calculator.Multiply(num1, num2)); break;
-					case '/': Console.WriteLine(calculator.Divide(num1, num2)); break;
+					case '+': Console.WriteLine(Calculator.Addition(num1, num2)); break;
+					case '-': Console.WriteLine(Calculator.Subtract(num1, num2)); break;
+					case '*': Console.WriteLine(Calculator.Multiply(num1, num2)); break;
+					case '/': Console.WriteLine(Calculator.Divide(num1, num2)); break;
 				}
 			}
 			else
 			{
-				if (!int.TryParse(num1Input, out int num1) || !int.TryParse(num2Input, out int num2))
-				{
-					Console.WriteLine("Some of the numbers are invalid!");
-					return;
-				}
 				switch (operatorInput)
 				{
-					case '+': Console.WriteLine(calculator.Addition(num1, num2)); break;
-					case '-': Console.WriteLine(calculator.Subtract(num1, num2)); break;
-					case '*': Console.WriteLine(calculator.Multiply(num1, num2)); break;
+					case '+': Console.WriteLine(Calculator.Addition(num1, num2)); break;
+					case '-': Console.WriteLine(Calculator.Subtract(num1, num2)); break;
+					case '*': Console.WriteLine(Calculator.Multiply(num1, num2)); break;
 				}
 			}
 		}

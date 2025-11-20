@@ -6,7 +6,10 @@
 		{
 			Console.WriteLine(message);
 		}
+	}
 
+	public static class Calculation
+	{
 		public static void CalculateIntegers(int num1, int num2)
 		{
 			var result = num1 + num2;
@@ -24,8 +27,8 @@
 			const int num1 = 10;
 			int num2 = int.Parse(Console.ReadLine());
 
-			Printer.CalculateIntegers(num1 + 1, num2); // if num2 = 2 the result will be 13
-													   // because we are not reassigning num1
+			Calculation.CalculateIntegers(num1 + 1, num2); // if num2 = 2 the result will be 13
+														   // because we are not reassigning num1
 		}
 	}
 }
