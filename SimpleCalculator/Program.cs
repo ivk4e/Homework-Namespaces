@@ -16,15 +16,6 @@ namespace SimpleCalculator
 
 		public double Multiply(double num1, double num2) => Math.Round(num1 * num2, 2);
 
-		public string Divide(int num1, int num2)
-		{
-			if (num2 == 0)
-			{
-				return "Error. Cannot divide by zero!";
-			}
-			return (num1 / num2).ToString();
-		}
-
 		public string Divide(double num1, double num2)
 		{
 			if (num2 == 0)
@@ -99,7 +90,6 @@ namespace SimpleCalculator
 					case '+': Console.WriteLine(calculator.Addition(num1, num2)); break;
 					case '-': Console.WriteLine(calculator.Subtract(num1, num2)); break;
 					case '*': Console.WriteLine(calculator.Multiply(num1, num2)); break;
-					case '/': Console.WriteLine(calculator.Divide(num1, num2)); break;
 				}
 			}
 		}
